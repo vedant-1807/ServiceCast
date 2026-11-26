@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServiceCast dashboard</title>
+<style>
+:root{--bg:#edf1f2;--panel:#fff;--ink:#15222b;--muted:#5b6b75;--line:#d3dbdf;--accent:#1079a3;--warm:#b45309;--ok:#1f7a4d;--bad:#b4231c;
+ --m1:#1079a3;--m2:#c2410c;--m3:#6d28d9;--m4:#9a6b00;--body:"Nunito Sans","Segoe UI",system-ui,sans-serif;--mono:"Fira Code",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#101619;--panel:#171f24;--ink:#e6ecef;--muted:#97a6ae;--line:#2b363c;--accent:#5fc6d2;--warm:#fb923c;--ok:#6fdc9c;--bad:#ff8d85;--m1:#5fc6d2;--m2:#fb923c;--m3:#c4b5fd;--m4:#f2c94c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:18px}
+h1{font-size:30px;margin:0;line-height:1.1}h2{font-size:19px;margin:0}h3{font-size:14px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{background:var(--bg);border-radius:10px;padding:10px 12px}
+.tile b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.tile span{font-size:12px;color:var(--muted)}.tile.warm b{color:var(--warm)}.tile.good b{color:var(--ok)}
+.ctrl{display:grid;grid-template-columns:230px minmax(0,1fr) 100px;gap:12px;align-items:center;font-size:14px}.ctrl .v{font-family:var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+button{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--panel);cursor:pointer}
+canvas{width:100%;height:240px;display:block;background:var(--bg);border-radius:8px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-family:var(--mono)}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle}
+.verdict{font-size:14px;border-left:3px solid var(--accent);padding-left:12px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (max-width:720px){.two{grid-template-columns:1fr}.ctrl{grid-template-columns:140px minmax(0,1fr) 70px}}
+</style>
+</head>
+<body><div class="wrap">
+<header><h1>ServiceCast</h1><p class="sub" id="lede">Loading fleet…</p></header>
+
+<section class="panel"><h2>Fleet and models</h2>
+<div class="tiles" id="fleetTiles"></div>
+<div class="two">
+ <div><h3>Survival by hardware model (Kaplan-Meier, conditional on reaching the age where 100 drives are at risk)</h3>
+  <div class="row"><select id="modelSel"></select></div>
+  <canvas id="survChart"></canvas>
+  <div class="legend"><span><i style="background:var(--muted)"></i>Kaplan-Meier</span><span><i style="background:var(--accent)"></i>Weibull fit</span></div></div>
+ <div><h3>Weibull hazard h(t) per 1,000 drive-days</h3><canvas id="hazChart"></canvas><p class="verdict" id="wVerdict"></p></div>
+</div>
+<div style="overflow-x:auto"><table id="modelTable"><thead><tr><th>Model</th><th class="num">Drives</th><th class="num">Failures</th><th class="num">Shape k</th><th class="num">Scale λ (d)</th><th>Regime</th><th class="num">Median life (d)</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="panel"><h2>Backtest: forecast made on the first day of the held-out month</h2>
+<div class="two"><div><canvas id="btChart"></canvas>
+<div class="legend"><span><i style="background:var(--ink)"></i>Actual</span><span><i style="background:var(--muted)"></i>Flat-rate baseline</span><span><i style="background:var(--m2)"></i>Weibull, age only</span><span><i style="background:var(--accent)"></i>ServiceCast (age + SMART)</span></div></div>
+<div class="tiles" id="btTiles"></div></div>
+<p class="verdict" id="btVerdict"></p>
+</section>
+
+<section class="panel"><h2>Next-month forecast and Monte Carlo planning</h2>
+<div class="ctrl"><label for="horizon">Horizon (days)</label><input type="range" id="horizon" min="7" max="120" step="1" value="30"><span class="v" id="horizonv">30</span></div>
+<div class="ctrl"><label for="sims">Monte Carlo runs</label><input type="range" id="sims" min="500" max="20000" step="500" value="5000"><span class="v" id="simsv">5,000</span></div>
+<div class="ctrl"><label for="unitCost">Replacement drive cost ($)</label><input type="range" id="unitCost" min="100" max="600" step="10" value="260"><span class="v" id="unitCostv">$260</span></div>
+<div class="ctrl"><label for="labor">Labor per swap ($)</label><input type="range" id="labor" min="0" max="200" step="5" value="45"><span class="v" id="laborv">$45</span></div>
+<div class="ctrl"><label for="thr">Proactive replacement threshold</label><input type="range" id="thr" min="0.001" max="0.2" step="0.001" value="0.02"><span class="v" id="thrv">2.0%</span></div>
+<div class="row"><button id="runBtn" type="button">Run simulation</button><span class="sub" id="mcTime"></span></div>
+<div class="two"><div><h3>Simulated failures over the horizon</h3><canvas id="mcHist"></canvas></div>
+<div class="tiles" id="mcTiles"></div></div>
+<div class="two">
+ <div style="overflow-x:auto"><h3>Parts demand by model (stock to P90)</h3><table id="partsTable"><thead><tr><th>Model</th><th class="num">Drives</th><th class="num">Expected</th><th class="num">P50</th><th class="num">P90</th></tr></thead><tbody></tbody></table></div>
+ <div><h3>Proactive replacement candidates</h3><div class="tiles" id="prTiles"></div><p class="verdict" id="prVerdict"></p></div>
+</div>
+<div style="overflow-x:auto"><h3>Riskiest drives right now</h3><table id="topTable"><thead><tr><th>Serial</th><th>Model</th><th class="num">Age (d)</th><th class="num">Hazard ratio</th><th class="num">P(fail)</th></tr></thead><tbody></tbody></table></div>
+</section>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id), css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt=n=>Math.round(n).toLocaleString('en-US'), money=n=>'$'+fmt(n), pct=(x,d=2)=>(x*100).toFixed(d)+'%';
+const COLORS=['--m1','--m2','--m3','--m4','--ok','--bad','--warm'];
+function setup(c){const dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return{x,w,h}}
+function plot(c,cfg){const{x,w:W,h:H}=setup(c),L=48,R=12,T=12,B=28,pw=W-L-R,ph=H-T-B;x.clearRect(0,0,W,H);
+ const xmin=cfg.xmin||0,xmax=cfg.xmax,ymin=cfg.ymin||0,ymax=cfg.ymax;const X=v=>L+pw*(v-xmin)/(xmax-xmin),Y=v=>T+ph*(1-(v-ymin)/(ymax-ymin));
+ x.font='12px '+css('--body');x.fillStyle=css('--muted');x.strokeStyle=css('--line');x.lineWidth=1;
+ for(let i=0;i<=5;i++){const v=ymin+(ymax-ymin)*i/5;x.beginPath();x.moveTo(L,Y(v));x.lineTo(W-R,Y(v));x.stroke();x.textAlign='right';x.fillText(cfg.yfmt?cfg.yfmt(v):v.toFixed(1),L-6,Y(v)+4)}
+ const xt=cfg.xticks||6;for(let j=0;j<=xt;j++){const u=xmin+(xmax-xmin)*j/xt;x.textAlign='center';x.fillText(cfg.xfmt?cfg.xfmt(u):Math.round(u),X(u),H-9)}
+ (cfg.series||[]).forEach(s=>{x.strokeStyle=s.color;x.fillStyle=s.color;x.lineWidth=s.width||2;x.setLineDash(s.dash||[]);
+  if(s.bars){s.pts.forEach(p=>{const bw=pw/s.n*0.85;x.fillRect(X(p.x)-bw/2,Y(p.y),bw,Y(ymin)-Y(p.y))});return}
+  x.beginPath();s.pts.forEach((p,i)=>{if(p.y==null||isNaN(p.y))return;const px=X(p.x),py=Y(Math.min(Math.max(p.y,ymin),ymax));i===0||s.gap?x.moveTo(px,py):x.lineTo(px,py);s.gap=false});x.stroke();x.setLineDash([]);
+  if(s.dots)s.pts.forEach(p=>{if(p.y==null)return;x.beginPath();x.arc(X(p.x),Y(p.y),3.2,0,Math.PI*2);x.fill()})});
+ (cfg.vlines||[]).forEach(v=>{x.strokeStyle=v.color;x.setLineDash([4,4]);x.lineWidth=1.5;x.beginPath();x.moveTo(X(v.x),T);x.lineTo(X(v.x),T+ph);x.stroke();x.setLineDash([]);x.fillStyle=v.color;x.textAlign='left';x.fillText(v.label,X(v.x)+4,T+12)})}
+const api=(p,opt)=>fetch(p,opt).then(r=>{if(!r.ok)throw new Error(r.status+' '+p);return r.json()});
+let S={};
+async function init(){
+ const [summary,models,bt]=await Promise.all([api('/api/summary'),api('/api/models'),api('/api/backtest')]);S={summary,models,bt};
+ const d=summary.data;$('lede').textContent=`Backblaze Drive Stats via Kaggle: ${fmt(d.drive_day_rows)} drive-day rows, ${d.days} days (${d.first_date} to ${d.last_date}), ${fmt(d.drives)} drives, ${d.models} hardware models, ${d.failures} failures. Survival models on the drive-age scale with left truncation; forecast made from the latest fleet snapshot.`;
+ $('fleetTiles').innerHTML=[[fmt(d.drives),'Drives observed'],[fmt(d.drive_day_rows),'Drive-day rows'],[d.failures,'Failures'],[pct(d.annualized_failure_rate,1),'Annualized failure rate'],[d.models,'Hardware models']].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+ const sel=$('modelSel');models.models.forEach(m=>{const o=document.createElement('option');o.value=m.model_group;o.textContent=`${m.model_group} (${fmt(m.drives)} drives)`;sel.appendChild(o)});sel.addEventListener('change',drawSurvival);
+ $('modelTable').querySelector('tbody').innerHTML=models.models.map(m=>`<tr><td>${m.model_group}</td><td class="num">${fmt(m.drives)}</td><td class="num">${m.failures}</td><td class="num">${m.age_only_shape_k.toFixed(2)}${m.weibull_method==='shared_shape'?'*':''}</td><td class="num">${fmt(m.age_only_scale_days)}</td><td>${m.hazard_regime}</td><td class="num">${fmt(m.median_life_days)}</td></tr>`).join('')+`<tr><td colspan="7" class="sub">* fewer than ${summary.config.min_events} failures: shape borrowed from the pooled fit, scale fitted per model.</td></tr>`;
+ drawSurvival();drawBacktest();
+ ['horizon','sims','unitCost','labor','thr'].forEach(id=>$(id).addEventListener('input',labels));labels();$('runBtn').addEventListener('click',run);run();}
+function labels(){$('horizonv').textContent=$('horizon').value;$('simsv').textContent=(+$('sims').value).toLocaleString();$('unitCostv').textContent='$'+$('unitCost').value;$('laborv').textContent='$'+$('labor').value;$('thrv').textContent=(+$('thr').value*100).toFixed(1)+'%'}
+async function drawSurvival(){const g=$('modelSel').value;const s=await api('/api/survival/'+encodeURIComponent(g)+'?max_age=2500');
+ const km=s.kaplan_meier.age_days.map((a,i)=>({x:a,y:s.kaplan_meier.survival[i]})),wb=s.weibull.age_days.map((a,i)=>({x:a,y:a>=s.kaplan_meier.from_age?s.weibull.survival[i]:null}));
+ const ymin=Math.max(0,Math.min(...km.map(p=>p.y).filter(v=>v!=null))-0.05);
+ plot($('survChart'),{xmax:2500,ymin:Math.floor(ymin*20)/20,ymax:1,series:[{pts:km,color:css('--muted'),width:2},{pts:wb,color:css('--accent')}],yfmt:v=>Math.round(v*100)+'%'});
+ const hz=s.weibull.age_days.map((a,i)=>({x:a,y:s.weibull.hazard_per_1000_drive_days[i]})).filter(p=>p.x>=30);
+ plot($('hazChart'),{xmax:2500,ymax:Math.max(0.05,Math.max(...hz.map(p=>p.y))*1.2),series:[{pts:hz,color:css('--accent')}],yfmt:v=>v.toFixed(2)});
+ const k=s.weibull.k;$('wVerdict').textContent=`${g}: Weibull shape k = ${k.toFixed(2)}, scale λ = ${fmt(s.weibull.lam)} days. `+(k<0.9?'k below 1: hazard falls with age (infant mortality).':k<=1.1?'k near 1: roughly constant hazard, the flat-rate assumption holds here.':'k above 1: hazard rises with age (wear-out), which a flat rate misses.')+` Kaplan-Meier shown from age ${fmt(s.kaplan_meier.from_age)} days, the first age with 100 drives at risk.`}
+function drawBacktest(){const b=S.bt,w=b.by_week;const ymax=Math.max(...w.flatMap(r=>[r.actual,r.baseline_pooled_rate,r.weibull_age_only,r.servicecast]))*1.25;
+ const ser=(k,c,o)=>({pts:w.map(r=>({x:r.week,y:r[k]})),color:c,...o});
+ plot($('btChart'),{xmin:0.5,xmax:w.length+0.5,xticks:w.length+1,ymax,series:[ser('baseline_pooled_rate',css('--muted'),{dash:[6,4]}),ser('weibull_age_only',css('--m2')),ser('servicecast',css('--accent')),ser('actual',css('--ink'),{dots:true})],xfmt:v=>Number.isInteger(v)&&v>=1&&v<=w.length?'week '+v:'',yfmt:v=>Math.round(v)});
+ const m=b.mae.model_x_week,c=b.c_index,red=b.mae_reduction_vs_pooled_rate.model_x_week;
+ $('btTiles').innerHTML=[[b.horizon_total.actual,'Actual failures in the test month',''],[b.horizon_total.servicecast.toFixed(1),'ServiceCast forecast',''],[b.horizon_total.baseline_pooled_rate.toFixed(1),'Flat-rate baseline',''],[c.servicecast.toFixed(3),'C-index, ServiceCast','good'],[c.weibull_age_only.toFixed(3),'C-index, age only',''],[(red.servicecast*100).toFixed(0)+'%','MAE reduction vs flat rate (model × week cells)','good']].map(t=>`<div class="tile ${t[2]}"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+ $('btVerdict').textContent=`Forecast date ${b.forecast_date}, fleet of ${fmt(b.fleet_size)} drives, ${b.weeks} weekly cells per model. Mean absolute error per model-week: flat rate ${m.baseline_pooled_rate.toFixed(2)}, per-model rate ${m.baseline_model_rate.toFixed(2)}, Weibull age-only ${m.weibull_age_only.toFixed(2)}, ServiceCast ${m.servicecast.toFixed(2)}. The concordance index asks a different question: of the drives that failed, did the model rank them above the survivors? ${(c.servicecast).toFixed(2)} with SMART flags versus ${(c.weibull_age_only).toFixed(2)} from age alone and ${(c.smart_hazard_ratio_only).toFixed(2)} from SMART alone.`}
+function drawHist(r){const h=r.histogram,bins=h.centers.map((c,i)=>({x:c,y:h.counts[i]}));
+ plot($('mcHist'),{xmin:h.centers[0]-1,xmax:h.centers[h.centers.length-1]+1,ymax:Math.max(...h.counts)*1.15,series:[{bars:true,n:bins.length,pts:bins,color:css('--accent')}],yfmt:v=>Math.round(v),vlines:[{x:r.p50,color:css('--ink'),label:'P50 '+r.p50},{x:r.p90,color:css('--warm'),label:'P90 '+r.p90}]})}
+async function run(){const t0=performance.now();const body={horizon_days:+$('horizon').value,n_sims:+$('sims').value,unit_cost:+$('unitCost').value,labor_cost:+$('labor').value,threshold:+$('thr').value};
+ const [r,top]=await Promise.all([api('/api/simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),api('/api/drives/top?n=15&horizon='+body.horizon_days)]);
+ S.lastSim=r;drawHist(r);
+ $('mcTiles').innerHTML=[[r.expected_failures.toFixed(1),`Expected failures in ${r.horizon_days} days (${fmt(r.fleet_size)} drives)`,''],[r.p50,'P50 of simulations',''],[r.p90,'P90: plan to this number','warm'],[money(r.service_cost_p90),'Service cost at P90 (parts + labor)',''],[money(r.expected_service_cost),'Expected service cost','']].map(t=>`<div class="tile ${t[2]}"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+ $('partsTable').querySelector('tbody').innerHTML=r.by_model.map(m=>`<tr><td>${m.model_group}</td><td class="num">${fmt(m.drives)}</td><td class="num">${m.expected.toFixed(1)}</td><td class="num">${m.p50}</td><td class="num">${m.p90}</td></tr>`).join('');
+ const p=r.proactive;$('prTiles').innerHTML=[[fmt(p.drives_flagged),'Drives above threshold'],[p.expected_failures_among_flagged.toFixed(1),'Expected failures among them'],[pct(p.share_of_expected_failures,0),'Share of expected failures'],[money(p.cost_to_replace_now),'Cost to replace them now']].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+ $('prVerdict').textContent=p.drives_flagged===0?'No drive crosses this threshold. Lower it to see which drives the plan would flag first.':`Replacing ${fmt(p.drives_flagged)} drives now costs ${money(p.cost_to_replace_now)} and pre-empts about ${p.expected_failures_among_flagged.toFixed(0)} of the ${r.expected_failures.toFixed(0)} failures expected over the horizon. Whether that pays depends on the cost of an unplanned failure (rebuild, risk, technician visit) versus a planned swap.`;
+ $('topTable').querySelector('tbody').innerHTML=top.drives.map(d=>`<tr><td style="font-family:var(--mono)">${d.serial_number}</td><td>${d.model}</td><td class="num">${fmt(d.age)}</td><td class="num">${d.hazard_ratio.toFixed(2)}×</td><td class="num">${pct(d.p_fail)}</td></tr>`).join('');
+ $('mcTime').textContent=`${r.n_sims.toLocaleString()} runs over ${fmt(r.fleet_size)} drives in ${Math.round(performance.now()-t0)} ms.`}
+init().catch(e=>{$('lede').textContent='Could not load the API: '+e.message});
+window.addEventListener('resize',()=>{if(!S.bt)return;drawSurvival();drawBacktest();if(S.lastSim)drawHist(S.lastSim)});
+})();
+</script>
+</body></html>

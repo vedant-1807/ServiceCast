@@ -1,0 +1,384 @@
+{
+  "n_sims": 5000,
+  "fleet_size": 64562,
+  "horizon_days": 30,
+  "expected_failures": 59.169335324085594,
+  "p05": 47.0,
+  "p50": 59.0,
+  "p90": 69.0,
+  "p95": 72.0,
+  "histogram": {
+    "centers": [
+      34.25,
+      35.75,
+      37.25,
+      38.75,
+      40.25,
+      41.75,
+      43.25,
+      44.75,
+      46.25,
+      47.75,
+      49.25,
+      50.75,
+      52.25,
+      53.75,
+      55.25,
+      56.75,
+      58.25,
+      59.75,
+      61.25,
+      62.75,
+      64.25,
+      65.75,
+      67.25,
+      68.75,
+      70.25,
+      71.75,
+      73.25,
+      74.75,
+      76.25,
+      77.75,
+      79.25,
+      80.75,
+      82.25,
+      83.75,
+      85.25,
+      86.75,
+      88.25,
+      89.75,
+      91.25,
+      92.75
+    ],
+    "counts": [
+      1,
+      2,
+      3,
+      12,
+      9,
+      35,
+      20,
+      83,
+      57,
+      157,
+      95,
+      287,
+      187,
+      416,
+      221,
+      452,
+      277,
+      513,
+      246,
+      470,
+      212,
+      363,
+      135,
+      254,
+      103,
+      145,
+      53,
+      89,
+      22,
+      37,
+      10,
+      21,
+      3,
+      4,
+      3,
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  "unit_cost": 260.0,
+  "labor_cost": 45.0,
+  "expected_service_cost": 18046.647273846105,
+  "service_cost_p90": 21045.0,
+  "by_model": [
+    {
+      "model_group": "ST4000DM000",
+      "drives": 34687,
+      "expected": 39.869125265504806,
+      "p50": 40.0,
+      "p90": 48.0
+    },
+    {
+      "model_group": "Other",
+      "drives": 1001,
+      "expected": 9.128473427933764,
+      "p50": 9.0,
+      "p90": 13.0
+    },
+    {
+      "model_group": "Hitachi HDS722020ALA330",
+      "drives": 4172,
+      "expected": 3.0761817623543948,
+      "p50": 3.0,
+      "p90": 5.0
+    },
+    {
+      "model_group": "WDC WD30EFRX",
+      "drives": 1058,
+      "expected": 1.6884801274294434,
+      "p50": 2.0,
+      "p90": 3.0
+    },
+    {
+      "model_group": "Hitachi HDS5C3030ALA630",
+      "drives": 4504,
+      "expected": 1.3735572252152153,
+      "p50": 1.0,
+      "p90": 3.0
+    },
+    {
+      "model_group": "Hitachi HDS5C4040ALE630",
+      "drives": 2630,
+      "expected": 0.8855477703765257,
+      "p50": 1.0,
+      "p90": 2.0
+    },
+    {
+      "model_group": "ST6000DX000",
+      "drives": 1882,
+      "expected": 0.6504715833134684,
+      "p50": 0.0,
+      "p90": 2.0
+    },
+    {
+      "model_group": "HGST HMS5C4040ALE640",
+      "drives": 7075,
+      "expected": 0.6405107047687902,
+      "p50": 0.0,
+      "p90": 2.0
+    },
+    {
+      "model_group": "ST4000DX000",
+      "drives": 205,
+      "expected": 0.5592354928023443,
+      "p50": 0.0,
+      "p90": 2.0
+    },
+    {
+      "model_group": "HGST HMS5C4040BLE640",
+      "drives": 4891,
+      "expected": 0.48496912328700337,
+      "p50": 0.0,
+      "p90": 1.0
+    },
+    {
+      "model_group": "WDC WD60EFRX",
+      "drives": 458,
+      "expected": 0.38922928487723507,
+      "p50": 0.0,
+      "p90": 1.0
+    },
+    {
+      "model_group": "ST500LM012 HN",
+      "drives": 698,
+      "expected": 0.1564278694949811,
+      "p50": 0.0,
+      "p90": 1.0
+    },
+    {
+      "model_group": "WDC WD5000LPVX",
+      "drives": 303,
+      "expected": 0.14000401063151424,
+      "p50": 0.0,
+      "p90": 1.0
+    },
+    {
+      "model_group": "Hitachi HDS723030ALA640",
+      "drives": 998,
+      "expected": 0.1271216760961149,
+      "p50": 0.0,
+      "p90": 1.0
+    }
+  ],
+  "proactive": {
+    "threshold": 0.004,
+    "drives_flagged": 860,
+    "expected_failures_among_flagged": 11.819353278345025,
+    "share_of_expected_failures": 0.1997547076303528,
+    "cost_to_replace_now": 223600.0
+  },
+  "top_drives": [
+    {
+      "serial_number": "W300BJAF",
+      "model": "ST4000DM000",
+      "age": 1038.0,
+      "hazard_ratio": 40.34,
+      "p_fail": 0.0713
+    },
+    {
+      "serial_number": "Z300KCQ1",
+      "model": "ST4000DM000",
+      "age": 963.0,
+      "hazard_ratio": 40.41,
+      "p_fail": 0.06868
+    },
+    {
+      "serial_number": "Z300W0XD",
+      "model": "ST4000DM000",
+      "age": 865.0,
+      "hazard_ratio": 40.36,
+      "p_fail": 0.06486
+    },
+    {
+      "serial_number": "Z300W54N",
+      "model": "ST4000DM000",
+      "age": 841.0,
+      "hazard_ratio": 40.25,
+      "p_fail": 0.06378
+    },
+    {
+      "serial_number": "Z300KK9W",
+      "model": "ST4000DM000",
+      "age": 921.0,
+      "hazard_ratio": 31.33,
+      "p_fail": 0.05243
+    },
+    {
+      "serial_number": "Z300W0SG",
+      "model": "ST4000DM000",
+      "age": 903.0,
+      "hazard_ratio": 31.33,
+      "p_fail": 0.0519
+    },
+    {
+      "serial_number": "Z300XFD0",
+      "model": "ST4000DM000",
+      "age": 868.0,
+      "hazard_ratio": 31.32,
+      "p_fail": 0.0508
+    },
+    {
+      "serial_number": "Z30111HJ",
+      "model": "ST4000DM000",
+      "age": 814.0,
+      "hazard_ratio": 31.32,
+      "p_fail": 0.04913
+    },
+    {
+      "serial_number": "Z3016RPB",
+      "model": "ST4000DM000",
+      "age": 793.0,
+      "hazard_ratio": 31.33,
+      "p_fail": 0.04848
+    },
+    {
+      "serial_number": "Z3029ASC",
+      "model": "ST4000DM000",
+      "age": 447.0,
+      "hazard_ratio": 40.4,
+      "p_fail": 0.04608
+    },
+    {
+      "serial_number": "Z300MW5G",
+      "model": "ST4000DM000",
+      "age": 989.0,
+      "hazard_ratio": 25.92,
+      "p_fail": 0.04524
+    },
+    {
+      "serial_number": "Z3025MAF",
+      "model": "ST4000DM000",
+      "age": 562.0,
+      "hazard_ratio": 31.32,
+      "p_fail": 0.04047
+    },
+    {
+      "serial_number": "Z30250NK",
+      "model": "ST4000DM000",
+      "age": 561.0,
+      "hazard_ratio": 31.32,
+      "p_fail": 0.04043
+    },
+    {
+      "serial_number": "Z3001Y9R",
+      "model": "ST4000DM000",
+      "age": 1096.0,
+      "hazard_ratio": 20.07,
+      "p_fail": 0.03717
+    },
+    {
+      "serial_number": "W300B5PW",
+      "model": "ST4000DM000",
+      "age": 1049.0,
+      "hazard_ratio": 20.12,
+      "p_fail": 0.03641
+    },
+    {
+      "serial_number": "W300B2SG",
+      "model": "ST4000DM000",
+      "age": 1044.0,
+      "hazard_ratio": 20.14,
+      "p_fail": 0.03637
+    },
+    {
+      "serial_number": "W300B6M4",
+      "model": "ST4000DM000",
+      "age": 1044.0,
+      "hazard_ratio": 20.13,
+      "p_fail": 0.03636
+    },
+    {
+      "serial_number": "W300CA8V",
+      "model": "ST4000DM000",
+      "age": 1044.0,
+      "hazard_ratio": 20.12,
+      "p_fail": 0.03633
+    },
+    {
+      "serial_number": "W300AQF6",
+      "model": "ST4000DM000",
+      "age": 1042.0,
+      "hazard_ratio": 20.14,
+      "p_fail": 0.03632
+    },
+    {
+      "serial_number": "W300C1LH",
+      "model": "ST4000DM000",
+      "age": 1042.0,
+      "hazard_ratio": 20.12,
+      "p_fail": 0.03629
+    },
+    {
+      "serial_number": "W300D2HH",
+      "model": "ST4000DM000",
+      "age": 1038.0,
+      "hazard_ratio": 20.13,
+      "p_fail": 0.03624
+    },
+    {
+      "serial_number": "Z302A13D",
+      "model": "ST4000DM000",
+      "age": 447.0,
+      "hazard_ratio": 31.36,
+      "p_fail": 0.03597
+    },
+    {
+      "serial_number": "Z300GPHM",
+      "model": "ST4000DM000",
+      "age": 1019.0,
+      "hazard_ratio": 20.14,
+      "p_fail": 0.03591
+    },
+    {
+      "serial_number": "Z300GPW8",
+      "model": "ST4000DM000",
+      "age": 1019.0,
+      "hazard_ratio": 20.13,
+      "p_fail": 0.03588
+    },
+    {
+      "serial_number": "Z300GYZE",
+      "model": "ST4000DM000",
+      "age": 1019.0,
+      "hazard_ratio": 20.12,
+      "p_fail": 0.03587
+    }
+  ]
+}

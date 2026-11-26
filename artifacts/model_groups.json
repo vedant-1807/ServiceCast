@@ -1,0 +1,134 @@
+{
+  "top_models": [
+    "ST4000DM000",
+    "HGST HMS5C4040ALE640",
+    "HGST HMS5C4040BLE640",
+    "Hitachi HDS5C3030ALA630",
+    "Hitachi HDS722020ALA330",
+    "Hitachi HDS5C4040ALE630",
+    "ST6000DX000",
+    "WDC WD30EFRX",
+    "Hitachi HDS723030ALA640",
+    "ST500LM012 HN",
+    "WDC WD60EFRX",
+    "WDC WD5000LPVX",
+    "ST31500541AS",
+    "WDC WD10EADS",
+    "ST4000DX000"
+  ],
+  "reference_model": "ST4000DM000",
+  "groups": [
+    {
+      "model_group": "ST4000DM000",
+      "drives": 35057,
+      "failures": 131,
+      "drive_days": 3639963.0,
+      "capacity_tb": 4.000787030016
+    },
+    {
+      "model_group": "HGST HMS5C4040ALE640",
+      "drives": 7085,
+      "failures": 2,
+      "drive_days": 849182.0,
+      "capacity_tb": 4.000787030016
+    },
+    {
+      "model_group": "HGST HMS5C4040BLE640",
+      "drives": 4892,
+      "failures": 1,
+      "drive_days": 397020.0,
+      "capacity_tb": 4.000787030016
+    },
+    {
+      "model_group": "Hitachi HDS5C3030ALA630",
+      "drives": 4563,
+      "failures": 5,
+      "drive_days": 546220.0,
+      "capacity_tb": 3.000592982016
+    },
+    {
+      "model_group": "Hitachi HDS722020ALA330",
+      "drives": 4502,
+      "failures": 13,
+      "drive_days": 513790.0,
+      "capacity_tb": 2.000398934016
+    },
+    {
+      "model_group": "Hitachi HDS5C4040ALE630",
+      "drives": 2639,
+      "failures": 3,
+      "drive_days": 315938.0,
+      "capacity_tb": 4.000787030016
+    },
+    {
+      "model_group": "ST6000DX000",
+      "drives": 1885,
+      "failures": 2,
+      "drive_days": 225840.0,
+      "capacity_tb": 6.001175126016
+    },
+    {
+      "model_group": "WDC WD30EFRX",
+      "drives": 1073,
+      "failures": 6,
+      "drive_days": 125176.0,
+      "capacity_tb": 3.000592982016
+    },
+    {
+      "model_group": "Hitachi HDS723030ALA640",
+      "drives": 1000,
+      "failures": 0,
+      "drive_days": 119802.0,
+      "capacity_tb": 3.000592982016
+    },
+    {
+      "model_group": "ST500LM012 HN",
+      "drives": 703,
+      "failures": 0,
+      "drive_days": 66574.0,
+      "capacity_tb": 0.500107862016
+    },
+    {
+      "model_group": "WDC WD60EFRX",
+      "drives": 464,
+      "failures": 1,
+      "drive_days": 54610.0,
+      "capacity_tb": 6.001175126016
+    },
+    {
+      "model_group": "WDC WD5000LPVX",
+      "drives": 304,
+      "failures": 0,
+      "drive_days": 32469.0,
+      "capacity_tb": 0.500107862016
+    },
+    {
+      "model_group": "ST31500541AS",
+      "drives": 222,
+      "failures": 0,
+      "drive_days": 7311.0,
+      "capacity_tb": 1.500301910016
+    },
+    {
+      "model_group": "WDC WD10EADS",
+      "drives": 214,
+      "failures": 2,
+      "drive_days": 2085.0,
+      "capacity_tb": 1.000204886016
+    },
+    {
+      "model_group": "ST4000DX000",
+      "drives": 212,
+      "failures": 2,
+      "drive_days": 24918.000000000004,
+      "capacity_tb": 4.000787030016
+    },
+    {
+      "model_group": "Other",
+      "drives": 1178,
+      "failures": 37,
+      "drive_days": 123836.0,
+      "capacity_tb": 2.000398934016
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "servicecast"
+version = "0.1.0"
+description = "Survival analysis, failure forecasting and Monte Carlo planning for hard-drive fleets, built on Backblaze Drive Stats"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Vedant Bhenia" }]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "polars>=1.0",
+  "pyarrow>=15",
+  "lifelines>=0.29",
+  "scipy>=1.11",
+  "matplotlib>=3.8",
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.29",
+  "kagglehub>=0.3",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "jupyter", "nbformat", "nbconvert", "ipykernel"]
+
+[project.scripts]
+servicecast = "servicecast.pipeline:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["servicecast"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

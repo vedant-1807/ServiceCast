@@ -1,0 +1,342 @@
+{
+  "__pooled__": {
+    "full": {
+      "k": 1.2047655741033918,
+      "lam": 20301.58274781472,
+      "n": 65993,
+      "events": 205,
+      "method": "mle",
+      "median_days": 14976.458975704427,
+      "annualized_failure_rate_at_1y": 0.010251155300084691
+    },
+    "age_only": {
+      "k": 1.2124107969982152,
+      "lam": 19345.775914174803,
+      "n": 65993,
+      "events": 205,
+      "method": "mle",
+      "median_days": 14298.764845924565,
+      "annualized_failure_rate_at_1y": 0.010636405887501033
+    }
+  },
+  "HGST HMS5C4040ALE640": {
+    "full": {
+      "k": 1.2047655741033918,
+      "lam": 134460.77154581095,
+      "n": 7085,
+      "events": 2,
+      "method": "shared_shape",
+      "median_days": 99191.58786347159,
+      "annualized_failure_rate_at_1y": 0.0010558137920900768
+    },
+    "age_only": {
+      "k": 1.2124107969982152,
+      "lam": 130248.00031404752,
+      "n": 7085,
+      "events": 2,
+      "method": "shared_shape",
+      "median_days": 96268.32939680075,
+      "annualized_failure_rate_at_1y": 0.001058728343657278
+    }
+  },
+  "HGST HMS5C4040BLE640": {
+    "full": {
+      "k": 1.2047655741033918,
+      "lam": 108577.4480541984,
+      "n": 4892,
+      "events": 1,
+      "method": "shared_shape",
+      "median_days": 80097.48385974567,
+      "annualized_failure_rate_at_1y": 0.0013658079089088337
+    },
+    "age_only": {
+      "k": 1.2124107969982152,
+      "lam": 105421.61558720535,
+      "n": 4892,
+      "events": 1,
+      "method": "shared_shape",
+      "median_days": 77918.76105907036,
+      "annualized_failure_rate_at_1y": 0.001367939306478938
+    }
+  },
+  "Hitachi HDS5C3030ALA630": {
+    "full": {
+      "k": 1.2047655741033918,
+      "lam": 56737.20081658327,
+      "n": 4563,
+      "events": 5,
+      "method": "shared_shape",
+      "median_days": 41854.98101212468,
+      "annualized_failure_rate_at_1y": 0.0029828210932296706
+    },
+    "age_only": {
+      "k": 1.2124107969982152,
+      "lam": 54961.19791129824,
+      "n": 4563,
+      "events": 5,
+      "method": "shared_shape",
+      "median_days": 40622.678980177545,
+      "annualized_failure_rate_at_1y": 0.0030107057561593598
+    }
+  },
+  "Hitachi HDS5C4040ALE630": {
+    "full": {
+      "k": 1.2047655741033918,
+      "lam": 49883.99391882585,
+      "n": 2639,
+      "events": 3,
+      "method": "shared_shape",
+      "median_days": 36799.37656831221,
+      "annualized_failure_rate_at_1y": 0.003482353808308636
+    },
+    "age_only": {
+      "k": 1.2124107969982152,
+      "lam": 48566.16260388023,
+      "n": 2639,
+      "events": 3,
+      "method": "shared_shape",
+      "median_days": 35896.00859756677,
+      "annualized_failure_rate_at_1y": 0.003497003328502113
+    }
+  },
+  "Hitachi HDS722020ALA330": {
+    "full": {
+      "k": 0.20005594027893503,
+      "lam": 3817227.9475792525,
+      "n": 4502,
+      "events": 13,
+      "method": "mle",
+      "median_days": 611079.8234869868,
+      "annualized_failure_rate_at_1y": 0.023081255455726035
+    },
+    "age_only": {
+      "k": 0.20005594027893503,
+      "lam": 2825562.0778500154,
+      "n": 4502,
+      "events": 13,
+      "method": "mle",
+      "median_days": 452329.2817446456,
+      "annualized_failure_rate_at_1y": 0.02449526353101672
+    }
+  },
+  "Hitachi HDS723030ALA640": {
+    "full": {
+      "k": 1.2047655741033918,
+      "lam": 122544.8439368326,
+      "n": 1000,
+      "events": 0,
+      "method": "shared_shape",
+      "median_days": 90401.21899370762,
+      "annualized_failure_rate_at_1y": 0.0011806275817470846
+    },
+    "age_only": {
+      "k": 1.2124107969982152,
+      "lam": 115944.76576945423,
+      "n": 1000,
+      "events": 0,
+      "method": "shared_shape",
+      "median_days": 85696.58555997733,
+      "annualized_failure_rate_at_1y": 0.0012189912795801394
+    }
+  },
+  "Other": {
+    "full": {
+      "k": 2.1554775804154196,
+      "lam": 2271.5004280462404,
+      "n": 1178,
+      "events": 37,
+      "method": "mle",
+      "median_days": 1916.3123274624359,
+      "annualized_failure_rate_at_1y": 0.06493495612064448
+    },
+    "age_only": {
+      "k": 2.158299477341065,
+      "lam": 2251.4574795983854,
+      "n": 1178,
+      "events": 37,
+      "method": "mle",
+      "median_days": 1899.8257572969121,
+      "annualized_failure_rate_at_1y": 0.0659782370753863
+    }
+  },
+  "ST31500541AS": {
+    "full": {
+      "k": 1.2047655741033918,
+      "lam": 13305.853180883527,
+      "n": 222,
+      "events": 0,
+      "method": "shared_shape",
+      "median_days": 9815.715689541423,
+      "annualized_failure_rate_at_1y": 0.01699614176849973
+    },
+    "age_only": {
+      "k": 1.2124107969982152,
+      "lam": 12247.138668574007,
+      "n": 222,
+      "events": 0,
+      "method": "shared_shape",
+      "median_days": 9052.051291933882,
+      "annualized_failure_rate_at_1y": 0.018441878393275712
+    }
+  },
+  "ST4000DM000": {
+    "full": {
+      "k": 1.5475293238969208,
+      "lam": 8219.80635489524,
+      "n": 35057,
+      "events": 131,
+      "method": "mle",
+      "median_days": 6486.409792446386,
+      "annualized_failure_rate_at_1y": 0.015399628867594606
+    },
+    "age_only": {
+      "k": 1.5745519382414708,
+      "lam": 7591.097922147352,
+      "n": 35057,
+      "events": 131,
+      "method": "mle",
+      "median_days": 6014.6815080712895,
+      "annualized_failure_rate_at_1y": 0.016498152436981495
+    }
+  },
+  "ST4000DX000": {
+    "full": {
+      "k": 1.2047655741033918,
+      "lam": 8354.07570543074,
+      "n": 212,
+      "events": 2,
+      "method": "shared_shape",
+      "median_days": 6162.793986876709,
+      "annualized_failure_rate_at_1y": 0.02958684082905194
+    },
+    "age_only": {
+      "k": 1.2124107969982152,
+      "lam": 7475.407631632484,
+      "n": 212,
+      "events": 2,
+      "method": "shared_shape",
+      "median_days": 5525.190425359175,
+      "annualized_failure_rate_at_1y": 0.03330028896204684
+    }
+  },
+  "ST500LM012 HN": {
+    "full": {
+      "k": 1.2047655741033918,
+      "lam": 53266.679203576154,
+      "n": 703,
+      "events": 0,
+      "method": "shared_shape",
+      "median_days": 39294.78040081562,
+      "annualized_failure_rate_at_1y": 0.0032181134850020054
+    },
+    "age_only": {
+      "k": 1.2124107969982152,
+      "lam": 51766.97575193579,
+      "n": 703,
+      "events": 0,
+      "method": "shared_shape",
+      "median_days": 38261.77954016595,
+      "annualized_failure_rate_at_1y": 0.003237023394797478
+    }
+  },
+  "ST6000DX000": {
+    "full": {
+      "k": 1.2047655741033918,
+      "lam": 41225.630365103,
+      "n": 1885,
+      "events": 2,
+      "method": "shared_shape",
+      "median_days": 30412.10971479447,
+      "annualized_failure_rate_at_1y": 0.004379501662393093
+    },
+    "age_only": {
+      "k": 1.2124107969982152,
+      "lam": 39829.375982227924,
+      "n": 1885,
+      "events": 2,
+      "method": "shared_shape",
+      "median_days": 29438.513278369344,
+      "annualized_failure_rate_at_1y": 0.00444543947502718
+    }
+  },
+  "WDC WD10EADS": {
+    "full": {
+      "k": 1.2047655741033918,
+      "lam": 1176.3626474430705,
+      "n": 214,
+      "events": 2,
+      "method": "shared_shape",
+      "median_days": 867.8016462474378,
+      "annualized_failure_rate_at_1y": 0.2728571072473407
+    },
+    "age_only": {
+      "k": 1.2124107969982152,
+      "lam": 1159.0992128350438,
+      "n": 214,
+      "events": 2,
+      "method": "shared_shape",
+      "median_days": 856.7083145670516,
+      "annualized_failure_rate_at_1y": 0.27712781589964286
+    }
+  },
+  "WDC WD30EFRX": {
+    "full": {
+      "k": 1.2047655741033918,
+      "lam": 12647.557258064133,
+      "n": 1073,
+      "events": 6,
+      "method": "shared_shape",
+      "median_days": 9330.091390961088,
+      "annualized_failure_rate_at_1y": 0.018057793857278903
+    },
+    "age_only": {
+      "k": 1.2124107969982152,
+      "lam": 12334.02583407765,
+      "n": 1073,
+      "events": 6,
+      "method": "shared_shape",
+      "median_days": 9116.270951728206,
+      "annualized_failure_rate_at_1y": 0.018285935239368833
+    }
+  },
+  "WDC WD5000LPVX": {
+    "full": {
+      "k": 1.2047655741033918,
+      "lam": 32624.936594415878,
+      "n": 304,
+      "events": 0,
+      "method": "shared_shape",
+      "median_days": 24067.385807336697,
+      "annualized_failure_rate_at_1y": 0.005801496280436247
+    },
+    "age_only": {
+      "k": 1.2124107969982152,
+      "lam": 31921.054328176706,
+      "n": 304,
+      "events": 0,
+      "method": "shared_shape",
+      "median_days": 23593.349343933533,
+      "annualized_failure_rate_at_1y": 0.005809806856577504
+    }
+  },
+  "WDC WD60EFRX": {
+    "full": {
+      "k": 1.2047655741033918,
+      "lam": 19930.36119484626,
+      "n": 464,
+      "events": 1,
+      "method": "shared_shape",
+      "median_days": 14702.609176504517,
+      "annualized_failure_rate_at_1y": 0.010480414622944356
+    },
+    "age_only": {
+      "k": 1.2124107969982152,
+      "lam": 19538.855725866266,
+      "n": 464,
+      "events": 1,
+      "method": "shared_shape",
+      "median_days": 14441.473147525885,
+      "annualized_failure_rate_at_1y": 0.010509778134710657
+    }
+  }
+}

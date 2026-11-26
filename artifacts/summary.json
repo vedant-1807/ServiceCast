@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-11-26T13:45:00",
+  "config": {
+    "train_end": "2016-01-21",
+    "test_start": "2016-04-01",
+    "weeks": 4,
+    "horizon_days": 30,
+    "top_k": 15,
+    "n_sims": 5000,
+    "unit_cost": 260.0,
+    "labor_cost": 45.0,
+    "threshold": 0.004,
+    "min_events": 8,
+    "penalizer": 0.1,
+    "penalizer_grid": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "cv_folds": 5
+  },
+  "data": {
+    "source": "Kaggle backblaze/hard-drive-test-data (Backblaze Drive Stats, 2016)",
+    "drive_day_rows": 3058798,
+    "days": 50,
+    "first_date": "2016-01-01",
+    "last_date": "2016-04-29",
+    "drives": 65993,
+    "models": 69,
+    "failures": 205,
+    "exposure_drive_days": 7044734.0,
+    "annualized_failure_rate": 0.010621408842406256,
+    "dropped_bad_age": 0
+  },
+  "train": {
+    "n_drives": 57744,
+    "events": 78,
+    "exposure_drive_days": 1208201.0,
+    "flat_rate_per_drive_day": 6.455879443900476e-05,
+    "penalizer": 0.1,
+    "min_events": 8,
+    "window": [
+      "2016-01-01",
+      "2016-01-21"
+    ]
+  },
+  "backtest": {
+    "forecast_date": "2016-04-01",
+    "weeks": 4,
+    "fleet_size": 62952,
+    "horizon_total": {
+      "actual": 122,
+      "baseline_pooled_rate": 113.79494637067837,
+      "baseline_model_rate": 115.10381516725047,
+      "weibull_age_only": 128.4732894216437,
+      "servicecast": 128.65863322957543
+    },
+    "mae": {
+      "model_x_week": {
+        "baseline_pooled_rate": 1.4614596688244204,
+        "baseline_model_rate": 0.7968277297112285,
+        "weibull_age_only": 0.931598045469587,
+        "servicecast": 0.9372793675883508
+      },
+      "week_totals": {
+        "baseline_pooled_rate": 4.5,
+        "baseline_model_rate": 4.5,
+        "weibull_age_only": 4.503684050869058,
+        "servicecast": 4.503808762832197
+      },
+      "model_totals": {
+        "baseline_pooled_rate": 5.331900679881354,
+        "baseline_model_rate": 2.3701300570474637,
+        "weibull_age_only": 2.9156820510379915,
+        "servicecast": 2.9552694727827316
+      }
+    },
+    "mae_reduction_vs_pooled_rate": {
+      "model_x_week": {
+        "baseline_pooled_rate": 0.0,
+        "baseline_model_rate": 0.4547726860282182,
+        "weibull_age_only": 0.36255644589976765,
+        "servicecast": 0.3586690159282422
+      },
+      "week_totals": {
+        "baseline_pooled_rate": 0.0,
+        "baseline_model_rate": 0.0,
+        "weibull_age_only": -0.0008186779709018488,
+        "servicecast": -0.0008463917404881727
+      },
+      "model_totals": {
+        "baseline_pooled_rate": 0.0,
+        "baseline_model_rate": 0.5554812065441166,
+        "weibull_age_only": 0.453162722621669,
+        "servicecast": 0.44573808662008074
+      }
+    },
+    "c_index": {
+      "servicecast": 0.8265692038130169,
+      "weibull_age_only": 0.7710945126591879,
+      "smart_hazard_ratio_only": 0.7026062081755172
+    }
+  },
+  "live_forecast": {
+    "fleet_date": "2016-04-29",
+    "fleet_size": 64562,
+    "horizon_days": 30,
+    "expected_failures": 59.169335324085594,
+    "p50": 59.0,
+    "p90": 69.0,
+    "service_cost_p90": 21045.0,
+    "drives_flagged": 860
+  },
+  "runtime_seconds": 65.8
+}
